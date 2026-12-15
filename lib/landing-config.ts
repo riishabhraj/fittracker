@@ -6,7 +6,7 @@
  */
 
 /**
- * Pricing/plan content is switched OFF while FitTracker is presented as completely free.
+ * Pricing/plan content is switched OFF while FitTracker is presented as free to start.
  * To bring it back once payments are integrated: set SHOW_PRICING = true. That re-enables the
  * Pricing section, the nav/footer "Pricing" links, the "Pro" badge and the plan-aware FAQ/meta copy.
  */
@@ -81,7 +81,7 @@ const FAQ_FREE: { q: string; a: string }[] = [
   },
   {
     q: "Is FitTracker free to use?",
-    a: "Yes. FitTracker is free to use. Create an account with Google and start logging workouts right away.",
+    a: "FitTracker is free to start. Create an account with Google and begin logging workouts right away. Core workout tracking is free, and some advanced features may have limits.",
   },
   FAQ_WITH_PLANS[2],
   FAQ_WITH_PLANS[3],

@@ -43,7 +43,7 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
         <div className="text-center lg:text-left">
           <p className="mb-5 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
-            Workout tracking &amp; planning · Free to use
+            Workout tracking &amp; planning · Free to start
           </p>
           <h1 id="hero-title" className="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Train smarter. Track progress. <span style={{ color: ACCENT }}>Get stronger.</span>

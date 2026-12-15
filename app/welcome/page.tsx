@@ -8,7 +8,7 @@ import { FaqSection, Features, FinalCta, Hero, HowItWorks, Platforms, Pricing, P
 const title = "FitTracker — Train smarter. Track progress. Get stronger."
 const description = SHOW_PRICING
   ? "Log workouts, visualize your strength progression and build reusable training routines. FitTracker works in your browser on iPhone, Android and desktop. Free to start with a 7-day Pro trial."
-  : "Log workouts, visualize your strength progression and build reusable training routines. FitTracker is free and works in your browser on iPhone, Android and desktop."
+  : "Log workouts, visualize your strength progression and build reusable training routines. FitTracker is free to start and works in your browser on iPhone, Android and desktop."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
