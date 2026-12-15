@@ -6,6 +6,7 @@ import { ClientBottomNavigation, BottomNavPadding } from "@/components/client-bo
 import { SessionCleanup } from "@/components/session-cleanup"
 import { SessionProvider } from "next-auth/react"
 import { SessionGuard } from "@/components/session-guard"
+import { InstallProvider } from "@/components/install/install-provider"
 import { Toaster } from "sonner"
 import "./globals.css"
 
@@ -18,7 +19,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "FitTracker - Workout Logger",
-  description: "Beautiful workout tracking and logging app with offline support",
+  description: "Workout tracking and logging app: log sets, reps and weights, track strength progress and build routines.",
   generator: "v0.app",
   manifest: "/manifest.json",
   appleWebApp: {
@@ -75,7 +76,7 @@ export default function RootLayout({
             `,
           }}
         />
-        <link rel="apple-touch-icon" sizes="180x180" href="/fittracker-app-icon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/svg+xml" href="/fittracker-favicon.png" />
         <link rel="mask-icon" href="/fittracker-mask-icon.png" color="#aaff00" />
         <meta name="msapplication-TileColor" content="#0f0f0f" />
@@ -115,13 +116,15 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <SessionCleanup />
-          <SessionGuard />
-          <BottomNavPadding>
-            {children}
-          </BottomNavPadding>
-          <ClientBottomNavigation />
-          <Toaster richColors position="top-center" />
+          <InstallProvider>
+            <SessionCleanup />
+            <SessionGuard />
+            <BottomNavPadding>
+              {children}
+            </BottomNavPadding>
+            <ClientBottomNavigation />
+            <Toaster richColors position="top-center" />
+          </InstallProvider>
         </ThemeProvider>
         </SessionProvider>
       </body>

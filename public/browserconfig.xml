@@ -2,8 +2,8 @@
 <browserconfig>
     <msapplication>
         <tile>
-            <square150x150logo src="/placeholder.svg?height=150&width=150"/>
-            <TileColor>#ea580c</TileColor>
+            <square150x150logo src="/icon-152.png"/>
+            <TileColor>#0f0f0f</TileColor>
         </tile>
     </msapplication>
 </browserconfig>

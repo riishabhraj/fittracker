@@ -61,8 +61,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const clone = response.clone()
-          caches.open(DYNAMIC_CACHE).then((cache) => cache.put(event.request, clone))
+          // Only cache clean 200 pages. Redirected (e.g. logged-out -> /sign-in) or error responses must
+          // not be stored, or an offline reload could replay a stale auth redirect.
+          if (response.ok && !response.redirected && response.type === "basic") {
+            const clone = response.clone()
+            caches.open(DYNAMIC_CACHE).then((cache) => cache.put(event.request, clone))
+          }
           return response
         })
         .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/")))

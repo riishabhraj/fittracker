@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { LINKS, SHOW_PRICING } from "@/lib/landing-config"
+import { GetStartedLink } from "./get-started-link"
 
 const NAV = [
   { href: "#features", label: "Features" },
@@ -32,10 +33,10 @@ export function LandingNav() {
         </ul>
 
         <div className="hidden items-center gap-4 md:flex">
-          <Link href={LINKS.login} className="text-sm text-white/65 transition-colors hover:text-white">Login</Link>
-          <Link href={LINKS.getStarted} className="rounded-lg bg-[#AAFF00] px-4 py-2 text-sm font-semibold text-black transition-opacity hover:opacity-90">
+          <GetStartedLink href={LINKS.login} source="nav_login" className="text-sm text-white/65 transition-colors hover:text-white">Login</GetStartedLink>
+          <GetStartedLink href={LINKS.getStarted} source="nav" className="rounded-lg bg-[#AAFF00] px-4 py-2 text-sm font-semibold text-black transition-opacity hover:opacity-90">
             Get Started
-          </Link>
+          </GetStartedLink>
         </div>
 
         <button
@@ -59,12 +60,12 @@ export function LandingNav() {
               </li>
             ))}
             <li>
-              <Link href={LINKS.login} className="block rounded-lg px-2 py-3 text-white/80">Login</Link>
+              <GetStartedLink href={LINKS.login} source="mobile_login" onNavigate={() => setOpen(false)} className="block rounded-lg px-2 py-3 text-white/80">Login</GetStartedLink>
             </li>
           </ul>
-          <Link href={LINKS.getStarted} className="mt-2 block rounded-lg bg-[#AAFF00] px-4 py-3 text-center font-semibold text-black">
+          <GetStartedLink href={LINKS.getStarted} source="mobile_menu" onNavigate={() => setOpen(false)} className="mt-2 block rounded-lg bg-[#AAFF00] px-4 py-3 text-center font-semibold text-black">
             Get Started for Free
-          </Link>
+          </GetStartedLink>
         </div>
       )}
     </header>

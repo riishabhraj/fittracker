@@ -12,7 +12,8 @@
     "apk:setup": "pnpm add -g @bubblewrap/cli",
     "apk:init": "echo 'Deploy your app first, then run: bubblewrap init --manifest=https://your-domain.com/manifest.json'",
     "apk:build": "echo 'Run: bubblewrap build' after initialization",
-    "export": "next build && next export"
+    "export": "next build && next export",
+    "test": "node --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.78.0",

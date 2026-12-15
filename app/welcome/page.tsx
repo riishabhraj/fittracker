@@ -3,6 +3,7 @@ import { FAQ, SHOW_PRICING, SITE_URL } from "@/lib/landing-config"
 import { LandingNav } from "@/components/landing/landing-nav"
 import { LandingFooter } from "@/components/landing/footer"
 import { NATIVE_REDIRECT_INLINE, NativeRedirect } from "@/components/landing/native-redirect"
+import { LandingAnalytics } from "@/components/landing/landing-analytics"
 import { FaqSection, Features, FinalCta, Hero, HowItWorks, Platforms, Pricing, Problem } from "@/components/landing/sections"
 
 const title = "FitTracker — Train smarter. Track progress. Get stronger."
@@ -55,6 +56,7 @@ export default function WelcomePage() {
       <script dangerouslySetInnerHTML={{ __html: NATIVE_REDIRECT_INLINE }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <NativeRedirect />
+      <LandingAnalytics />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">
         Skip to content
       </a>

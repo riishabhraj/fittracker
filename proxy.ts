@@ -24,9 +24,10 @@ export const config = {
      * Match all paths EXCEPT:
      * - /sign-in (public login page)
      * - /api/auth/* (Auth.js callback routes)
+     * - /api/analytics (anonymous landing/install events; the route allowlists, size-caps and rate-limits itself)
      * - /_next/* (Next.js internals)
      * - /.*\..* (static files: .png, .ico, .json, .js, .css etc.)
      */
-    "/((?!sign-in|reset-password|verify-email|privacy-policy|terms|welcome|api/auth|_next|[^?]*\\.(?:png|jpg|jpeg|gif|ico|svg|css|js|json|txt|xml|webp|woff2?)).*)",
+    "/((?!sign-in|reset-password|verify-email|privacy-policy|terms|welcome|api/auth|api/analytics|_next|[^?]*\\.(?:png|jpg|jpeg|gif|ico|svg|css|js|json|txt|xml|webp|woff2?)).*)",
   ],
 }

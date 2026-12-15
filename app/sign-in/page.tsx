@@ -7,6 +7,7 @@ import Image from "next/image"
 import { useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useRef, useState } from "react"
 import { Capacitor } from "@capacitor/core"
+import { useInstall } from "@/components/install/install-provider"
 
 const OAUTH_ERRORS: Record<string, string> = {
   OAuthAccountNotLinked: "This email is linked to a different sign-in method.",
@@ -20,6 +21,7 @@ const OAUTH_ERRORS: Record<string, string> = {
 function GoogleButton({ label = "Continue with Google" }: { label?: string }) {
   const [loading, setLoading] = useState(false)
   const [error, setError]     = useState<string | null>(null)
+  const { platform, openInAppDialog } = useInstall()
   // Pre-initialize the Capacitor Google Auth plugin as soon as the component
   // mounts so the first button click goes straight to signIn() without an
   // initialization round-trip (which could briefly show/dismiss the account
@@ -40,8 +42,22 @@ function GoogleButton({ label = "Continue with Google" }: { label?: string }) {
     })
   }, [])
 
-  const handleClick = async () => {
+  // Web sign-in. Google refuses OAuth inside most embedded in-app browsers, so when we think we are in
+  // one we first offer "continue in your browser" guidance (with a "try anyway" escape that calls this
+  // with bypass=true). Native app and normal browsers are unaffected.
+  const handleClick = async (bypass = false) => {
     if (loading) return
+    let acknowledged = false
+    try { acknowledged = sessionStorage.getItem("ft_inapp_ack") === "1" } catch {}
+    if (!bypass && !acknowledged && !Capacitor.isNativePlatform() && platform.likelyAuthRestricted) {
+      openInAppDialog({
+        target: "/sign-in",
+        mode: "restricted",
+        source: "sign_in",
+        onContinue: () => { void handleClick(true) },
+      })
+      return
+    }
     setLoading(true)
     setError(null)
 
@@ -119,7 +135,7 @@ function GoogleButton({ label = "Continue with Google" }: { label?: string }) {
     )}
     <button
       type="button"
-      onClick={handleClick}
+      onClick={() => handleClick()}
       disabled={loading}
       className="w-full h-11 rounded-xl font-medium text-sm flex items-center justify-center gap-3 border border-border bg-card hover:bg-muted/20 active:scale-95 transition-all text-foreground disabled:opacity-60 disabled:cursor-not-allowed"
     >
@@ -135,6 +151,15 @@ function GoogleButton({ label = "Continue with Google" }: { label?: string }) {
       )}
       {loading ? "Redirecting…" : label}
     </button>
+    {!platform.isNativeApp && (
+      <button
+        type="button"
+        onClick={() => openInAppDialog({ target: "/sign-in", mode: "help", source: "sign_in_help" })}
+        className="w-full text-center text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+      >
+        Trouble signing in? Open in your browser
+      </button>
+    )}
     </>
   )
 }

@@ -5,6 +5,10 @@ import {
 } from "lucide-react"
 import { FAQ, FREE_PLAN_FEATURES, LINKS, PRO_PLAN_FEATURES, SHOW_PRICING } from "@/lib/landing-config"
 import { ProductShot, IllustrativeNote } from "./product-shot"
+import { GetStartedLink } from "./get-started-link"
+import { InstallGuideButton } from "./install-guide-button"
+import { InstallLine } from "./install-line"
+import { TrackedExternalLink } from "./tracked-link"
 import { DashboardPreview, InsightPreview, LogWorkoutPreview, ProgressPreview } from "./previews"
 
 const ACCENT = "#AAFF00"
@@ -52,13 +56,14 @@ export function Hero() {
             Track your workouts, visualize your strength progression and build personalized training routines — all in one place.
           </p>
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Link href={LINKS.getStarted} className={primaryCta}>Get Started for Free</Link>
+            <GetStartedLink href={LINKS.getStarted} source="hero" className={primaryCta}>Get Started for Free</GetStartedLink>
             <a href="#features" className={secondaryCta}>Explore Features</a>
           </div>
           <p className="mt-6 text-sm text-white/45">
             <Smartphone className="mr-2 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
             Works in your browser on iPhone, Android and desktop — nothing to install.
           </p>
+          <InstallLine />
         </div>
 
         <div className="relative">
@@ -189,7 +194,7 @@ export function HowItWorks() {
 }
 
 const PLATFORMS = [
-  { icon: Smartphone, title: "iPhone", body: "Open FitTracker in Safari. Tap Share → Add to Home Screen to launch it like an app." },
+  { icon: Smartphone, title: "iPhone", body: "Open FitTracker in Safari. Tap Share → Add to Home Screen to launch it like an app.", guide: true },
   { icon: Smartphone, title: "Android", body: "Use it in Chrome, or install the app from Google Play if you prefer." },
   { icon: Laptop, title: "Desktop", body: "Review your history and progress on a bigger screen in any modern browser." },
   { icon: Tablet, title: "Tablet", body: "Log at the gym or plan your week from a tablet — same account, same data." },
@@ -205,24 +210,29 @@ export function Platforms() {
         intro="Nothing to install to get started. Sign in on any device and your workouts and progress are there."
       />
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {PLATFORMS.map(({ icon: Icon, title, body }) => (
+        {PLATFORMS.map(({ icon: Icon, title, body, guide }) => (
           <li key={title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
             <Icon className="mb-4 h-6 w-6" style={{ color: ACCENT }} aria-hidden="true" />
             <h3 className="font-semibold text-white">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-white/60">{body}</p>
+            {guide && (
+              <InstallGuideButton source="platforms" className="mt-3 text-sm text-white/80 underline underline-offset-4 hover:text-white">
+                Show me how
+              </InstallGuideButton>
+            )}
           </li>
         ))}
       </ul>
       <p className="mt-10 text-center">
-        <a
+        <TrackedExternalLink
           href={LINKS.googlePlay}
-          target="_blank"
-          rel="noopener noreferrer"
+          event="play_store_clicked"
+          source="platforms"
           className="inline-flex items-center gap-2 text-sm text-white/65 underline-offset-4 transition-colors hover:text-white hover:underline"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Prefer an app? Get FitTracker on Google Play
-        </a>
+        </TrackedExternalLink>
       </p>
     </Section>
   )
@@ -301,10 +311,10 @@ export function FinalCta() {
         <h2 id="cta-title" className="text-3xl font-bold tracking-tight text-white md:text-5xl">Your next workout starts here.</h2>
         <p className="mx-auto mt-4 max-w-lg text-white/60">Create a free account and log your first session in minutes.</p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3">
-          <Link href={LINKS.getStarted} className={primaryCta}>Start Tracking for Free</Link>
-          <a href={LINKS.googlePlay} target="_blank" rel="noopener noreferrer" className="text-sm text-white/55 underline-offset-4 hover:text-white hover:underline">
+          <GetStartedLink href={LINKS.getStarted} source="final_cta" className={primaryCta}>Start Tracking for Free</GetStartedLink>
+          <TrackedExternalLink href={LINKS.googlePlay} event="play_store_clicked" source="final_cta" className="text-sm text-white/55 underline-offset-4 hover:text-white hover:underline">
             Or download on Google Play
-          </a>
+          </TrackedExternalLink>
         </div>
       </div>
     </section>

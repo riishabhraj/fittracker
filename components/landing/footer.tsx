@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { LINKS, SHOW_PRICING } from "@/lib/landing-config"
+import { TrackedExternalLink } from "./tracked-link"
 
 const col = "space-y-3 text-sm text-white/55"
 const link = "transition-colors hover:text-white"
@@ -37,7 +38,7 @@ export function LandingFooter() {
           <ul className={col}>
             <li><a className={link} href={LINKS.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a className={link} href={LINKS.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a className={link} href={LINKS.googlePlay} target="_blank" rel="noopener noreferrer">Google Play</a></li>
+            <li><TrackedExternalLink className={link} href={LINKS.googlePlay} event="play_store_clicked" source="footer">Google Play</TrackedExternalLink></li>
           </ul>
         </nav>
       </div>
