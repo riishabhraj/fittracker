@@ -8,11 +8,16 @@ const HIDDEN_PATHS = ["/sign-in", "/onboarding", "/workout-complete"]
 
 export function ClientBottomNavigation() {
   const [mounted, setMounted] = useState(false)
+  const [isLanding, setIsLanding] = useState(false)
   const pathname = usePathname()
 
-  useEffect(() => { setMounted(true) }, [])
+  useEffect(() => {
+    setMounted(true)
+    // The public landing page is served at "/" for logged-out visitors; it has no app navigation.
+    setIsLanding(!!document.querySelector("[data-landing-page]"))
+  }, [pathname])
 
-  if (!mounted || HIDDEN_PATHS.includes(pathname)) return null
+  if (!mounted || isLanding || HIDDEN_PATHS.includes(pathname)) return null
 
   return <BottomNavigation />
 }

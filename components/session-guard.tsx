@@ -9,6 +9,8 @@ const PUBLIC_PATHS = [
   "/reset-password",
   "/verify-email",
   "/privacy-policy",
+  "/terms",
+  "/welcome",
   "/onboarding",
 ]
 
@@ -22,7 +24,10 @@ export function SessionGuard() {
 
   useEffect(() => {
     const path = window.location.pathname
-    const isPublic = PUBLIC_PATHS.some((p) => path.startsWith(p))
+    // "/" is the dashboard for signed-in users and the public landing page (rewritten) for
+    // visitors. Only the landing page marks itself with data-landing-page.
+    const isLanding = path === "/" && !!document.querySelector("[data-landing-page]")
+    const isPublic = isLanding || PUBLIC_PATHS.some((p) => path.startsWith(p))
     if (status === "unauthenticated" && !isPublic) {
       router.replace("/sign-in")
     }
