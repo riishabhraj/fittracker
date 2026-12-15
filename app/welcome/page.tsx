@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
-import { FAQ, SITE_URL } from "@/lib/landing-config"
+import { FAQ, SHOW_PRICING, SITE_URL } from "@/lib/landing-config"
 import { LandingNav } from "@/components/landing/landing-nav"
 import { LandingFooter } from "@/components/landing/footer"
 import { NATIVE_REDIRECT_INLINE, NativeRedirect } from "@/components/landing/native-redirect"
 import { FaqSection, Features, FinalCta, Hero, HowItWorks, Platforms, Pricing, Problem } from "@/components/landing/sections"
 
 const title = "FitTracker — Train smarter. Track progress. Get stronger."
-const description =
-  "Log workouts, visualize your strength progression and build reusable training routines. FitTracker works in your browser on iPhone, Android and desktop. Free to start with a 7-day Pro trial."
+const description = SHOW_PRICING
+  ? "Log workouts, visualize your strength progression and build reusable training routines. FitTracker works in your browser on iPhone, Android and desktop. Free to start with a 7-day Pro trial."
+  : "Log workouts, visualize your strength progression and build reusable training routines. FitTracker is free and works in your browser on iPhone, Android and desktop."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,7 +65,7 @@ export default function WelcomePage() {
         <Features />
         <HowItWorks />
         <Platforms />
-        <Pricing />
+        {SHOW_PRICING && <Pricing />}
         <FaqSection />
         <FinalCta />
       </main>

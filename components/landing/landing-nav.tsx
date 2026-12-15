@@ -4,12 +4,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
-import { LINKS } from "@/lib/landing-config"
+import { LINKS, SHOW_PRICING } from "@/lib/landing-config"
 
 const NAV = [
   { href: "#features", label: "Features" },
   { href: "#how-it-works", label: "How It Works" },
-  { href: "#pricing", label: "Pricing" },
+  ...(SHOW_PRICING ? [{ href: "#pricing", label: "Pricing" }] : []),
 ]
 
 export function LandingNav() {

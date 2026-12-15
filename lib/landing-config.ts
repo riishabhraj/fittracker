@@ -5,6 +5,13 @@
  * no prices and no AI-generation claims — payments and AI are not live yet.
  */
 
+/**
+ * Pricing/plan content is switched OFF while FitTracker is presented as completely free.
+ * To bring it back once payments are integrated: set SHOW_PRICING = true. That re-enables the
+ * Pricing section, the nav/footer "Pricing" links, the "Pro" badge and the plan-aware FAQ/meta copy.
+ */
+export const SHOW_PRICING = false
+
 export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://workout-logger-swart.vercel.app"
 
 export const LINKS = {
@@ -40,7 +47,7 @@ export const PRO_PLAN_FEATURES = [
   "PDF progress reports",
 ] as const
 
-export const FAQ: { q: string; a: string }[] = [
+const FAQ_WITH_PLANS: { q: string; a: string }[] = [
   {
     q: "What is FitTracker?",
     a: "FitTracker is a workout tracker and planner. You log sets, reps and weights, see how your strength is progressing, save reusable routines and set fitness goals — all in one place.",
@@ -66,3 +73,23 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Pro adds unlimited templates and goals, advanced analytics with plateau detection, and PDF progress reports. Everyone starts with a 7-day Pro trial so you can try it first.",
   },
 ]
+
+const FAQ_FREE: { q: string; a: string }[] = [
+  {
+    q: "What is FitTracker?",
+    a: "FitTracker is a workout tracker and planner. You log sets, reps and weights, see how your strength is progressing, save reusable routines and set fitness goals — all in one place.",
+  },
+  {
+    q: "Is FitTracker free to use?",
+    a: "Yes. FitTracker is free to use. Create an account with Google and start logging workouts right away.",
+  },
+  FAQ_WITH_PLANS[2],
+  FAQ_WITH_PLANS[3],
+  FAQ_WITH_PLANS[4],
+  {
+    q: "What can I do with FitTracker?",
+    a: "Log workouts, track strength progression and personal records, build reusable templates, set goals and earn achievements, and spot plateaus with training insights.",
+  },
+]
+
+export const FAQ = SHOW_PRICING ? FAQ_WITH_PLANS : FAQ_FREE

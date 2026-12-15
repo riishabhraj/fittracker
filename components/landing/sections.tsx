@@ -3,7 +3,7 @@ import {
   Activity, BarChart3, Check, ClipboardList, Download, Laptop, Smartphone, Tablet, Target, Trophy,
   Zap, NotebookPen, HelpCircle, EyeOff, Layers, LineChart,
 } from "lucide-react"
-import { FAQ, FREE_PLAN_FEATURES, LINKS, PRO_PLAN_FEATURES } from "@/lib/landing-config"
+import { FAQ, FREE_PLAN_FEATURES, LINKS, PRO_PLAN_FEATURES, SHOW_PRICING } from "@/lib/landing-config"
 import { ProductShot, IllustrativeNote } from "./product-shot"
 import { DashboardPreview, InsightPreview, LogWorkoutPreview, ProgressPreview } from "./previews"
 
@@ -43,7 +43,7 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
         <div className="text-center lg:text-left">
           <p className="mb-5 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
-            Workout tracking &amp; planning · Free to start
+            Workout tracking &amp; planning · Free to use
           </p>
           <h1 id="hero-title" className="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Train smarter. Track progress. <span style={{ color: ACCENT }}>Get stronger.</span>
@@ -136,7 +136,7 @@ export function Features() {
               <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: `${ACCENT}1f` }}>
                 <Icon className="h-5 w-5" style={{ color: ACCENT }} aria-hidden="true" />
               </span>
-              {pro && <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-medium text-white/60">Pro</span>}
+              {SHOW_PRICING && pro && <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-medium text-white/60">Pro</span>}
             </div>
             <h3 className="text-lg font-semibold text-white">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-white/60">{body}</p>

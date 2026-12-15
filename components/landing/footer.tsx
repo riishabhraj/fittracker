@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { LINKS } from "@/lib/landing-config"
+import { LINKS, SHOW_PRICING } from "@/lib/landing-config"
 
 const col = "space-y-3 text-sm text-white/55"
 const link = "transition-colors hover:text-white"
@@ -21,7 +21,7 @@ export function LandingFooter() {
           <ul className={col}>
             <li><a className={link} href="#features">Features</a></li>
             <li><a className={link} href="#how-it-works">How It Works</a></li>
-            <li><a className={link} href="#pricing">Pricing</a></li>
+            {SHOW_PRICING && <li><a className={link} href="#pricing">Pricing</a></li>}
             <li><Link className={link} href={LINKS.login}>Login</Link></li>
           </ul>
         </nav>
